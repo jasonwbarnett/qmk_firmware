@@ -148,19 +148,21 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     if (record->event.pressed) {
         uint8_t mods = get_mods();
 
-        /* Cmd+Delete -> Page Up */
+        /* Cmd+Delete -> Page Up
+         * unregister/register_code sends the mod change to the host immediately,
+         * and tap_code_delay ensures the host has time to register the keystroke. */
         if (keycode == KC_DEL && (mods & MOD_MASK_GUI)) {
-            del_mods(MOD_MASK_GUI);
-            tap_code(KC_PGUP);
-            set_mods(mods);
+            unregister_mods(MOD_MASK_GUI);
+            tap_code_delay(KC_PGUP, 20);
+            register_mods(mods & MOD_MASK_GUI);
             return false;
         }
 
         /* Cmd+Home -> Page Down */
         if (keycode == KC_HOME && (mods & MOD_MASK_GUI)) {
-            del_mods(MOD_MASK_GUI);
-            tap_code(KC_PGDN);
-            set_mods(mods);
+            unregister_mods(MOD_MASK_GUI);
+            tap_code_delay(KC_PGDN, 20);
+            register_mods(mods & MOD_MASK_GUI);
             return false;
         }
     }
