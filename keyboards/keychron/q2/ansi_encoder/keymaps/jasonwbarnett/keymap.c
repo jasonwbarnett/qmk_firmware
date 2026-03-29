@@ -21,18 +21,24 @@
  *
  * BASE LAYERS (MAC_BASE & WIN_BASE):
  *   - Top-left key changed from Escape to Grave/Tilde (`/~)
- *   - Caps Lock replaced with Ctrl/Esc dual-role key:
- *       Hold = Left Ctrl, Tap = Escape
+ *   - Caps Lock replaced with Nav/Esc dual-role key:
+ *       Hold = activate _NAV layer, Tap = Escape
  *   - Right Slash (/) replaced with Shift/Slash dual-role key:
  *       Hold = Right Shift, Tap = Slash (/)
  *       Uses a very short 35ms tapping term for fast typing
  *   - MO(_FN3) on bottom row replaced with Right Ctrl
- *     (FN3 layer still exists but is no longer directly accessible)
  *
- * CUSTOM BEHAVIORS:
+ * _NAV LAYER (hold Caps Lock to activate):
+ *   Vim-style navigation on the right hand:
+ *
+ *       Y(Home)  U(PgDn)  I(PgUp)  O(End)      Del->PgUp
+ *       H(Left)  J(Down)  K(Up)    L(Right)     Home->PgDn
+ *
+ *   Del and Home keys on the right column also become PgUp/PgDn
+ *   for easy one-finger access.
+ *
+ * OTHER:
  *   - RGB backlighting disabled on keyboard startup
- *   - Cmd+Delete remapped to Page Up (useful for browser back-to-top)
- *   - Cmd+Home remapped to Page Down
  *
  * ENCODER (volume knob):
  *   - Base layers: Volume down/up on turn, Mute on press
@@ -44,6 +50,7 @@
 enum layers {
     MAC_BASE,
     WIN_BASE,
+    _NAV,
     _FN1,
     _FN2,
     _FN3
@@ -64,7 +71,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      * |---------------------------------------------------------------|  `----'
      * | Tab  | Q | W | E | R | T | Y | U | I | O | P | [ | ] |  \   |  |Del |
      * |---------------------------------------------------------------|  `----'
-     * |Ctl/Esc| A | S | D | F | G | H | J | K | L | ; | ' |  Enter  |  |Home|
+     * |Nav/Esc| A | S | D | F | G | H | J | K | L | ; | ' |  Enter  |  |Home|
      * |---------------------------------------------------------------|  `----'
      * | Shift   | Z | X | C | V | B | N | M | , | . |Sft//|Shft| Up |
      * |---------------------------------------------------------------|
@@ -72,19 +79,43 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      * `---------------------------------------------------------------'
      */
     [MAC_BASE] = LAYOUT_ansi_67(
-        KC_GRV,               KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_MINS,  KC_EQL,   KC_BSPC,          KC_MUTE,
-        KC_TAB,               KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,    KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_LBRC,  KC_RBRC,  KC_BSLS,          KC_DEL,
-        MT(MOD_LCTL, KC_ESC), KC_A,    KC_S,    KC_D,    KC_F,    KC_G,    KC_H,    KC_J,    KC_K,    KC_L,    KC_SCLN, KC_QUOT,            KC_ENT,           KC_HOME,
-        KC_LSFT,              KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    KC_N,    KC_M,    KC_COMM, KC_DOT,  SFT_SLSH,           KC_RSFT, KC_UP,
-        KC_LCTL,              KC_LOPT, KC_LCMD,                            KC_SPC,                             KC_RCMD, MO(_FN1), KC_RCTL,  KC_LEFT, KC_DOWN, KC_RGHT),
+        KC_GRV,            KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_MINS,  KC_EQL,   KC_BSPC,          KC_MUTE,
+        KC_TAB,            KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,    KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_LBRC,  KC_RBRC,  KC_BSLS,          KC_DEL,
+        LT(_NAV, KC_ESC),  KC_A,    KC_S,    KC_D,    KC_F,    KC_G,    KC_H,    KC_J,    KC_K,    KC_L,    KC_SCLN, KC_QUOT,            KC_ENT,           KC_HOME,
+        KC_LSFT,           KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    KC_N,    KC_M,    KC_COMM, KC_DOT,  SFT_SLSH,           KC_RSFT, KC_UP,
+        KC_LCTL,           KC_LOPT, KC_LCMD,                            KC_SPC,                             KC_RCMD, MO(_FN1), KC_RCTL,  KC_LEFT, KC_DOWN, KC_RGHT),
 
     /* WIN_BASE: Same customizations as MAC_BASE but with Windows modifiers */
     [WIN_BASE] = LAYOUT_ansi_67(
-        KC_GRV,               KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_MINS,  KC_EQL,   KC_BSPC,          KC_MUTE,
-        KC_TAB,               KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,    KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_LBRC,  KC_RBRC,  KC_BSLS,          KC_DEL,
-        MT(MOD_LCTL, KC_ESC), KC_A,    KC_S,    KC_D,    KC_F,    KC_G,    KC_H,    KC_J,    KC_K,    KC_L,    KC_SCLN, KC_QUOT,            KC_ENT,           KC_HOME,
-        KC_LSFT,              KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    KC_N,    KC_M,    KC_COMM, KC_DOT,  SFT_SLSH,           KC_RSFT, KC_UP,
-        KC_LCTL,              KC_LWIN, KC_LALT,                            KC_SPC,                             KC_RALT, MO(_FN2), KC_RCTL,  KC_LEFT, KC_DOWN, KC_RGHT),
+        KC_GRV,            KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_MINS,  KC_EQL,   KC_BSPC,          KC_MUTE,
+        KC_TAB,            KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,    KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_LBRC,  KC_RBRC,  KC_BSLS,          KC_DEL,
+        LT(_NAV, KC_ESC),  KC_A,    KC_S,    KC_D,    KC_F,    KC_G,    KC_H,    KC_J,    KC_K,    KC_L,    KC_SCLN, KC_QUOT,            KC_ENT,           KC_HOME,
+        KC_LSFT,           KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    KC_N,    KC_M,    KC_COMM, KC_DOT,  SFT_SLSH,           KC_RSFT, KC_UP,
+        KC_LCTL,           KC_LWIN, KC_LALT,                            KC_SPC,                             KC_RALT, MO(_FN2), KC_RCTL,  KC_LEFT, KC_DOWN, KC_RGHT),
+
+    /*
+     * _NAV: Navigation layer (hold Caps Lock to activate)
+     *
+     * Vim-style navigation on the right hand:
+     *
+     * ,---------------------------------------------------------------.  ,----.
+     * |   |   |   |   |   |   |   |   |   |   |   |   |   |         |  |    |
+     * |---------------------------------------------------------------|  `----'
+     * |      |   |   |   |   |   |Hom |PgDn|PgUp|End |   |   |   |   |  |PgUp|
+     * |---------------------------------------------------------------|  `----'
+     * | [NAV] |   |   |   |   |   | <- | Dn | Up | -> |   |   |       |  |PgDn|
+     * |---------------------------------------------------------------|  `----'
+     * |         |   |   |   |   |   |   |   |   |   |     |    |    |
+     * |---------------------------------------------------------------|
+     * |     |    |    |                         |    |    |    |  |  |  |
+     * `---------------------------------------------------------------'
+     */
+    [_NAV] = LAYOUT_ansi_67(
+        _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,  _______,   _______,          _______,
+        _______, _______, _______, _______, _______, _______, KC_HOME, KC_PGDN, KC_PGUP, KC_END,  _______, _______,  _______,   _______,          KC_PGUP,
+        _______, _______, _______, _______, _______, _______, KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, _______, _______,             _______,          KC_PGDN,
+        _______,          _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,             _______, _______,
+        _______, _______, _______,                            _______,                            _______, _______,  _______,   _______, _______, _______),
 
     /* _FN1: Mac function layer (hold FN1 to access)
      * - Number row: Grave, Brightness, media controls, volume
@@ -120,6 +151,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
     [MAC_BASE] = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU) },   /* Volume down / up */
     [WIN_BASE] = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU) },   /* Volume down / up */
+    [_NAV]     = { ENCODER_CCW_CW(_______, _______) },   /* No action */
     [_FN1]     = { ENCODER_CCW_CW(RM_VALD, RM_VALU) },   /* RGB brightness down / up */
     [_FN2]     = { ENCODER_CCW_CW(RM_VALD, RM_VALU) },   /* RGB brightness down / up */
     [_FN3]     = { ENCODER_CCW_CW(_______, _______) },   /* No action */
@@ -128,44 +160,35 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
 
 /* Disable RGB backlighting on startup */
 void keyboard_post_init_user(void) {
-    rgblight_disable();
+    rgb_matrix_disable();
+}
+
+/* Light up all keys when _NAV or _FN1 layers are active, turn off when released */
+layer_state_t layer_state_set_user(layer_state_t state) {
+    if (IS_LAYER_ON_STATE(state, _NAV)) {
+        rgb_matrix_enable_noeeprom();
+        rgb_matrix_mode_noeeprom(RGB_MATRIX_SOLID_COLOR);
+        rgb_matrix_sethsv_noeeprom(128, 255, 100);  /* Teal */
+    } else if (IS_LAYER_ON_STATE(state, _FN1)) {
+        rgb_matrix_enable_noeeprom();
+        rgb_matrix_mode_noeeprom(RGB_MATRIX_SOLID_COLOR);
+        rgb_matrix_sethsv_noeeprom(180, 255, 100);  /* Purple */
+    } else {
+        rgb_matrix_disable_noeeprom();
+    }
+    return state;
 }
 
 /* Per-key tapping term overrides */
 uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
         case SFT_SLSH:
-            /* Very short tapping term so slash registers quickly during fast typing.
-             * Hold threshold is only 35ms -- anything longer activates Right Shift. */
-            return 35;
+            /* Hold longer than 105ms = Right Shift, tap = Slash (/) */
+            return 125;
+        case LT(_NAV, KC_ESC):
+            /* Hold longer than 105ms = _NAV layer, tap = Escape */
+            return 125;
         default:
             return TAPPING_TERM;
     }
-}
-
-/* Custom key behaviors */
-bool process_record_user(uint16_t keycode, keyrecord_t *record) {
-    if (record->event.pressed) {
-        uint8_t mods = get_mods();
-
-        /* Cmd+Delete -> Page Up
-         * unregister/register_code sends the mod change to the host immediately,
-         * and tap_code_delay ensures the host has time to register the keystroke. */
-        if (keycode == KC_DEL && (mods & MOD_MASK_GUI)) {
-            unregister_mods(MOD_MASK_GUI);
-            tap_code_delay(KC_PGUP, 20);
-            register_mods(mods & MOD_MASK_GUI);
-            return false;
-        }
-
-        /* Cmd+Home -> Page Down */
-        if (keycode == KC_HOME && (mods & MOD_MASK_GUI)) {
-            unregister_mods(MOD_MASK_GUI);
-            tap_code_delay(KC_PGDN, 20);
-            register_mods(mods & MOD_MASK_GUI);
-            return false;
-        }
-    }
-
-    return true;
 }
