@@ -23,9 +23,6 @@
  *   - Top-left key changed from Escape to Grave/Tilde (`/~)
  *   - Caps Lock replaced with Nav/Esc dual-role key:
  *       Hold = activate _NAV layer, Tap = Escape
- *   - Right Slash (/) replaced with Shift/Slash dual-role key:
- *       Hold = Right Shift, Tap = Slash (/)
- *       Uses a very short 35ms tapping term for fast typing
  *   - MO(_FN3) on bottom row replaced with Right Ctrl
  *
  * _NAV LAYER (hold Caps Lock to activate):
@@ -36,6 +33,9 @@
  *
  *   Del and Home keys on the right column also become PgUp/PgDn
  *   for easy one-finger access.
+ *
+ *   R sends Hyper+R (Ctrl+Opt+Shift+Cmd+R), which an Alfred hotkey
+ *   maps to "open Rex".
  *
  * OTHER:
  *   - RGB backlighting disabled on keyboard startup
@@ -59,8 +59,8 @@ enum layers {
 #define KC_TASK   LGUI(KC_TAB)
 #define KC_FLXP   LGUI(KC_E)
 
-/* Hold = Right Shift, Tap = Slash (/) */
-#define SFT_SLSH  MT(MOD_RSFT, KC_SLSH)
+/* Hyper+R (Ctrl+Opt+Shift+Cmd+R): bound to an Alfred hotkey that opens Rex */
+#define KC_REX    HYPR(KC_R)
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     /*
@@ -73,7 +73,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      * |---------------------------------------------------------------|  `----'
      * |Nav/Esc| A | S | D | F | G | H | J | K | L | ; | ' |  Enter  |  |Home|
      * |---------------------------------------------------------------|  `----'
-     * | Shift   | Z | X | C | V | B | N | M | , | . |Sft//|Shft| Up |
+     * | Shift   | Z | X | C | V | B | N | M | , | . |  /  |Shft| Up |
      * |---------------------------------------------------------------|
      * |Ctrl |Opt |Cmd |         Space           |Cmd |FN1 |Ctrl|Lt|Dn|Rt|
      * `---------------------------------------------------------------'
@@ -82,7 +82,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_GRV,            KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_MINS,  KC_EQL,   KC_BSPC,          KC_MUTE,
         KC_TAB,            KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,    KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_LBRC,  KC_RBRC,  KC_BSLS,          KC_DEL,
         LT(_NAV, KC_ESC),  KC_A,    KC_S,    KC_D,    KC_F,    KC_G,    KC_H,    KC_J,    KC_K,    KC_L,    KC_SCLN, KC_QUOT,            KC_ENT,           KC_HOME,
-        KC_LSFT,           KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    KC_N,    KC_M,    KC_COMM, KC_DOT,  SFT_SLSH,           KC_RSFT, KC_UP,
+        KC_LSFT,           KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH,           KC_RSFT, KC_UP,
         KC_LCTL,           KC_LOPT, KC_LCMD,                            KC_SPC,                             KC_RCMD, MO(_FN1), KC_RCTL,  KC_LEFT, KC_DOWN, KC_RGHT),
 
     /* WIN_BASE: Same customizations as MAC_BASE but with Windows modifiers */
@@ -90,7 +90,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_GRV,            KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_MINS,  KC_EQL,   KC_BSPC,          KC_MUTE,
         KC_TAB,            KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,    KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_LBRC,  KC_RBRC,  KC_BSLS,          KC_DEL,
         LT(_NAV, KC_ESC),  KC_A,    KC_S,    KC_D,    KC_F,    KC_G,    KC_H,    KC_J,    KC_K,    KC_L,    KC_SCLN, KC_QUOT,            KC_ENT,           KC_HOME,
-        KC_LSFT,           KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    KC_N,    KC_M,    KC_COMM, KC_DOT,  SFT_SLSH,           KC_RSFT, KC_UP,
+        KC_LSFT,           KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH,           KC_RSFT, KC_UP,
         KC_LCTL,           KC_LWIN, KC_LALT,                            KC_SPC,                             KC_RALT, MO(_FN2), KC_RCTL,  KC_LEFT, KC_DOWN, KC_RGHT),
 
     /*
@@ -101,7 +101,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      * ,---------------------------------------------------------------.  ,----.
      * |   |   |   |   |   |   |   |   |   |   |   |   |   |         |  |    |
      * |---------------------------------------------------------------|  `----'
-     * |      |   |   |   |   |   |Hom |PgDn|PgUp|End |   |   |   |   |  |PgUp|
+     * |      |   |   |   |Rex|   |Hom |PgDn|PgUp|End |   |   |   |   |  |PgUp|
      * |---------------------------------------------------------------|  `----'
      * | [NAV] |   |   |   |   |   | <- | Dn | Up | -> |   |   |       |  |PgDn|
      * |---------------------------------------------------------------|  `----'
@@ -112,7 +112,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      */
     [_NAV] = LAYOUT_ansi_67(
         _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,  _______,   _______,          _______,
-        _______, _______, _______, _______, _______, _______, KC_HOME, KC_PGDN, KC_PGUP, KC_END,  _______, _______,  _______,   _______,          KC_PGUP,
+        _______, _______, _______, _______, KC_REX,  _______, KC_HOME, KC_PGDN, KC_PGUP, KC_END,  _______, _______,  _______,   _______,          KC_PGUP,
         _______, _______, _______, _______, _______, _______, KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, _______, _______,             _______,          KC_PGDN,
         _______,          _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,             _______, _______,
         _______, _______, _______,                            _______,                            _______, _______,  _______,   _______, _______, _______),
@@ -182,9 +182,6 @@ layer_state_t layer_state_set_user(layer_state_t state) {
 /* Per-key tapping term overrides */
 uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
-        case SFT_SLSH:
-            /* Hold longer than 105ms = Right Shift, tap = Slash (/) */
-            return 125;
         case LT(_NAV, KC_ESC):
             /* Hold longer than 105ms = _NAV layer, tap = Escape */
             return 125;
