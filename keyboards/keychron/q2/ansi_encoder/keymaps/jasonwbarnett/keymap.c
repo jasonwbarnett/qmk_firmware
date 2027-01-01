@@ -40,6 +40,9 @@
  *   Del and Home keys on the right column also become PgUp/PgDn
  *   for easy one-finger access.
  *
+ *   The top-left key is a real Escape that can be held down (tapping Caps
+ *   sends only a very short Escape, which some games miss).
+ *
  *   R sends Hyper+R (Ctrl+Opt+Shift+Cmd+R), which an Alfred hotkey
  *   maps to "open Rex".
  *
@@ -106,7 +109,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      * Vim-style navigation on the right hand:
      *
      * ,---------------------------------------------------------------.  ,----.
-     * |   |   |   |   |   |   |   |   |   |   |   |   |   |         |  |    |
+     * |Esc|   |   |   |   |   |   |   |   |   |   |   |   |         |  |    |
      * |---------------------------------------------------------------|  `----'
      * |      |   |   |   |Rex|   |Hom |PgDn|PgUp|End |   |   |   |   |  |PgUp|
      * |---------------------------------------------------------------|  `----'
@@ -118,7 +121,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      * `---------------------------------------------------------------'
      */
     [_NAV] = LAYOUT_ansi_67(
-        _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,  _______,   _______,          _______,
+        KC_ESC,  _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,  _______,   _______,          _______,
         _______, _______, _______, _______, KC_REX,  _______, KC_HOME, KC_PGDN, KC_PGUP, KC_END,  _______, _______,  _______,   _______,          KC_PGUP,
         _______, _______, _______, _______, _______, _______, KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, _______, _______,             _______,          KC_PGDN,
         _______,          _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,             _______, _______,
